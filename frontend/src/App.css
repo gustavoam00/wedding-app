@@ -1,0 +1,114 @@
+main {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4vh 0 5vh;
+}
+
+h1 {
+  margin: 0 0 3vh;
+  text-align: center;
+  font-weight: normal;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.photos {
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.photos li {
+  min-width: 0;
+}
+
+.photo-frame {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #efe8e0;
+  cursor: pointer;
+  box-shadow: 0 0 0 rgba(44, 36, 32, 0);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.photo-frame:hover,
+.photo-frame.is-selected {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(44, 36, 32, 0.18);
+}
+
+.photo-frame:active {
+  transform: translateY(-2px);
+}
+
+.photo-frame:focus-visible {
+  outline: 2px solid #2c2420;
+  outline-offset: 4px;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
+  background: #efe8e0;
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+
+.photo-frame:hover .photo,
+.photo-frame.is-selected .photo {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame,
+  .photo,
+  .registry {
+    transition: none;
+  }
+}
+
+.registry {
+  margin-top: 3vh;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid #2c2420;
+  color: #2c2420;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.registry:hover {
+  background: #2c2420;
+  color: #f7f3ee;
+}
+
+.registry:focus-visible {
+  outline: 2px solid #2c2420;
+  outline-offset: 4px;
+}
+
+.photo-missing {
+  display: grid;
+  place-items: center;
+  color: #6b5e56;
+  font-size: 0.95rem;
+}
